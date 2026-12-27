@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北岸分拣中心 · 用电日报</title>
+<link rel="stylesheet" href="report.css"></head><body>
+<div class="wrap">
+<header><a href="./index.html" aria-label="北岸分拣中心主页"><svg width="39" height="35" viewBox="0 0 39 35" fill="none" aria-hidden="true"><path d="M3 32V17L12 10V32H3ZM16 32V11L25 4V32H16ZM29 32V17L36 12V32H29Z" fill="currentColor"/><path d="M1 8L7 3" stroke="#e7622b" stroke-width="4"/></svg>北岸分拣中心</a><span>能源管理　/　用电日报</span></header>
+<main><div class="top"><div><p class="eyebrow">ELECTRICITY　/　01</p><h1>谁在高峰时用电？</h1></div><button class="dark" id="export">导出所选明细 <span aria-hidden="true">↓</span></button></div>
+<div class="filters">
+<label>查看日期<select id="day"><option value="1">09 月 14 日</option><option value="0">09 月 07 日</option></select></label>
+<label>区域<select id="meters"><option value="ABC">全部区域</option><option value="A">冷藏间</option><option value="B">分选线</option><option value="C">办公室</option></select></label>
+<label>开始<select id="start"></select></label><label>截至<select id="end"></select></label>
+<label class="check"><input type="checkbox" id="fill">补算单点缺读</label>
+<button id="reset">还原</button></div>
+<div class="summary" aria-live="polite">
+<section class="primary"><h2>已计电量　<small>kWh</small></h2><div class="number" id="total"></div><p id="coverage"></p></section>
+<section><h2>分时电费　<small>元</small></h2><div class="number" id="cost"></div><p id="charge"></p></section>
+<section><h2>最高小时均负荷　<small>kW</small></h2><div class="number" id="peak"></div><p id="when"></p></section>
+<section><h2>同口径电量变化</h2><div class="number" id="diff"></div><p id="pairs"></p></section>
+</div>
+<div id="notice" role="status"></div>
+<section class="panel">
+<div class="split"><div><h2>小时用电</h2><p>选择任意一根柱，查看该时段各表的起止读数。</p></div><div class="leg" id="legend"></div></div>
+<div class="chart-wrap"><div id="chart" role="group" aria-label="各小时用电量"></div></div>
+<div class="plot-note"><span>单位 kWh</span><span>斜纹为估读　·　叹号为缺项</span></div>
+<div id="detail" aria-live="polite" aria-atomic="true"></div>
+</section>
+<div class="two"><section class="panel"><h2>电量去哪了</h2><p>按所选区域拆分，单位 kWh。</p><div id="byZone"></div></section>
+<section class="panel"><h2>同样的电，不同的价格</h2><p>以每小时开始时刻确定电价，单位元 / kWh。</p><div id="bands"></div></section></div>
+<section class="panel"><div class="split"><h2>需复核的读数</h2><p id="issueCount"></p></div><div id="issues"></div></section>
+<details><summary>查看口径和示例数据说明</summary><p>两天各有三块累计电表。按表号、日期和时刻保留最大修订号，读数相减得到一小时电量。缺少任一端或出现负差的区间默认不计，已计值不代表完整全天。启用补算后，若只缺一个整点且两侧读数没有回退，则在相邻两小时平分电量。无法判断的回退仍保留为空。</p><p>最高负荷只比较所选表全有有效值的完整小时。变化率只比较两个日期的同一表、同一小时都可用的部分。费用逐小时以整数微元累加，最后取两位小数。各分项独立四舍五入。</p><p>谷时 00–07、23–24，峰时 10–13、17–21，其余为平。全部为 2026 年虚构能耗样本，未采用真实客户记录及供电报价。</p></details>
+</main><footer>北岸　/　2026 年 9 月　<span>模拟电表数据 · 离线运行</span></footer>
+</div><script src="data.js"></script><script src="compute.js"></script><script src="report.js"></script></body></html>

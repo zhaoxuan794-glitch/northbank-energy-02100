@@ -1,0 +1,26 @@
+运行记录　2026-12-27 UTC+8
+以下命令从 energy-02100 根目录执行。命令的下一行起是本次标准输出。
+
+node --version
+v24.22.3
+node -p "process.platform + ' ' + process.arch + ' ' + require('node:os').release()"
+win32 x64 10.0.26100
+node evaluation/verify.cjs
+PASS 128 scenarios × 9 metrics, CSV rows and null costs
+PASS 4800 filter combinations, paired symmetry, energy totals and complete hours
+PASS reversed order, version conflict, two consecutive gaps, range rejection, rollback
+PASS simulated controls: readout, drilldown, single gap, anomaly focus, no data, date, range and reset
+PASS 150 reading rows, 24 tariffs, 128 CSV fixtures and rollback export fields
+PASS odd-Wh split, both day boundaries, first tied peak and no-data tooltip
+
+浏览器交互复核
+使用本机静态预览打开 reference/index.html，页面只引用同目录内的资源。
+1366 × 900 与 390 × 844 两种视口均有 24 个小时入口，四个关键值没有横向溢出。窄屏图表内部可横向浏览。
+9 月 14 日全区，默认计入 69/72 个表时段，1059.955 kWh，903.15 元，变化 +6.0%，14–15 时峰值 72.446 kW。
+同日全区，开启单点补算，计入 71/72 个表时段，1124.955 kWh，969.45 元，变化 +5.7%。
+分选线 12–13 时与 13–14 时各补 32.500 kWh，分别为 41.60 元和 24.70 元。
+全区 10–14 时，未补算，220.293 kWh，261.99 元，10/12 个表时段，峰值 71.545 kW。
+办公室 16–17 时启用补算仍为表计回退。四个关键值均显示缺值符号。
+办公室 16–18 时启用补算，实际下载的 UTF-8 BOM CSV 有 13 列、1 行表头、2 行数据。
+首行 990960 → 2150 Wh，电量和费用两列留空。次行 9460 Wh，12108800 微元。
+该次浏览器下载与相同条件下 rowsCSV 输出逐字节一致，SHA-256 为 12cf3df85cbb48ad81d195f63b3e9e2757cb38a5ed383bbc7d11a208e930f929。
